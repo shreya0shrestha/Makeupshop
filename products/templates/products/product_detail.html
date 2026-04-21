@@ -1,0 +1,23 @@
+{% extends 'products/base.html' %}
+{% block title %}{{ product.name }} | Makeup Shop{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-6">
+        {% if product.image %}
+        <img src="{{ product.image.url }}" class="img-fluid rounded shadow-sm" alt="{{ product.name }}">
+        {% endif %}
+    </div>
+    <div class="col-md-6">
+        <h2 class="mb-3">{{ product.name }}</h2>
+        <p>{{ product.description }}</p>
+        <p class="fs-4 fw-bold">Price: ${{ product.price }}</p>
+        <a href="{% url 'add_to_cart' product.id %}" class="btn btn-success btn-lg me-2">Add to Cart</a>
+        <a href="{% url 'home' %}" class="btn btn-secondary btn-lg">Back to Shop</a>
+    </div>
+</div>
+{% endblock %}
+
+
+
+

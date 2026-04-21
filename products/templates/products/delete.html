@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Delete Product | Makeup Shop</title>
+    <style>
+        body {
+            font-family: Poppins, sans-serif;
+            background: #fff5f8;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+        .box {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            width: 350px;
+            text-align: center;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+        h2 {
+            color: #dc3545;
+        }
+        button {
+            padding: 10px 20px;
+            border-radius: 25px;
+            border: none;
+            cursor: pointer;
+        }
+        .yes {
+            background: #dc3545;
+            color: white;
+        }
+        .no {
+            background: #6c757d;
+            color: white;
+            text-decoration: none;
+            padding: 10px 20px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="box">
+    <h2>🗑 Delete Product</h2>
+    <p>Are you sure you want to delete <b>{{ product.name }}</b>?</p>
+
+    <form method="POST">
+        {% csrf_token %}
+        <button class="yes" type="submit">Yes, Delete</button>
+        <a class="no" href="{% url 'home' %}">Cancel</a>
+    </form>
+</div>
+
+</body>
+</html>

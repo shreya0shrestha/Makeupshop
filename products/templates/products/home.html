@@ -1,0 +1,72 @@
+{% extends 'products/base.html' %}
+{% block title %}Home | Makeup Shop{% endblock %}
+
+{% block content %}
+
+<!-- Carousel for featured products -->
+{% if featured_products %}
+<div id="featuredCarousel" class="carousel slide mb-5" data-bs-ride="carousel">
+  <div class="carousel-inner">
+    {% for product in featured_products %}
+    <div class="carousel-item {% if forloop.first %}active{% endif %}">
+      {% if product.image %}
+      <img src="{{ product.image.url }}" class="d-block w-100 rounded" alt="{{ product.name }}">
+      {% endif %}
+      <div class="carousel-caption d-none d-md-block">
+        <h5>{{ product.name }}</h5>
+        <p>${{ product.price }}</p>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+  <button class="carousel-control-prev" type="button" data-bs-target="#featuredCarousel" data-bs-slide="prev">
+    <span class="carousel-control-prev-icon"></span>
+  </button>
+  <button class="carousel-control-next" type="button" data-bs-target="#featuredCarousel" data-bs-slide="next">
+    <span class="carousel-control-next-icon"></span>
+  </button>
+</div>
+{% endif %}
+
+<!-- Categories
+<div class="mb-4">
+  <h5>Categories:</h5>
+  <div class="d-flex gap-2 flex-wrap">
+    <a href="{% url 'home' %}" class="btn btn-outline-primary btn-sm">All</a>
+    {% for category in categories %}
+    <a href="?category={{ category.slug }}" class="btn btn-outline-primary btn-sm">{{ category.name }}</a>
+    {% endfor %}
+  </div>
+</div> -->
+
+<!-- Products Grid -->
+<div class="row g-4">
+  {% for product in products %}
+  <div class="col-md-3">
+    <div class="card h-100 shadow-sm">
+      {% if product.image %}
+      <img src="{{ product.image.url }}" class="card-img-top" alt="{{ product.name }}">
+      {% endif %}
+      <div class="card-body d-flex flex-column">
+        <h5 class="card-title">{{ product.name }}</h5>
+        <p class="card-text fw-bold">${{ product.price }}</p>
+        <div class="mt-auto">
+          <a href="{% url 'product_detail' product.id %}" class="btn btn-primary btn-sm w-100 mb-2">View</a>
+          <a href="{% url 'add_to_cart' product.id %}" class="btn btn-success btn-sm w-100">Add to Cart</a>
+        </div>
+      </div>
+    </div>
+  </div>
+  {% empty %}
+  <p>No products found.</p>
+  {% endfor %}
+</div>
+
+{% endblock %}
+
+
+
+
+
+
+

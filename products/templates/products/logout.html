@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Logged Out | Makeup Shop</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            background: linear-gradient(135deg, #ffd6e8, #ffeef6);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .logout-box {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            max-width: 400px;
+        }
+
+        .logout-box h1 {
+            color: #e75480;
+            margin-bottom: 10px;
+        }
+
+        .logout-box p {
+            color: #666;
+            font-size: 15px;
+            margin-bottom: 25px;
+        }
+
+        .logout-box a {
+            display: inline-block;
+            text-decoration: none;
+            background: #e75480;
+            color: white;
+            padding: 12px 25px;
+            border-radius: 30px;
+            font-size: 14px;
+            transition: 0.3s ease;
+        }
+
+        .logout-box a:hover {
+            background: #d9436f;
+            transform: scale(1.05);
+        }
+
+        .emoji {
+            font-size: 40px;
+            margin-bottom: 15px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="logout-box">
+        <div class="emoji">💄✨</div>
+        <h1>You’re Logged Out</h1>
+        <p>Thank you for visiting Makeup Shop.<br>Come back soon for more glam!</p>
+        <a href="{% url 'login' %}">Login Again</a>
+    </div>
+
+</body>
+</html>
